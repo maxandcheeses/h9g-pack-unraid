@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "name": "unraid",
+  "description": "Unraid: debug and guests (Docker containers and VMs)",
+  "playbooks_dir": "playbooks",
+  "env": [
+    "TARGET_HOST",
+    "TARGET_PORT",
+    "TARGET_USER",
+    "TARGET_ALIAS",
+    "TARGET_KEY",
+    "UNRAID_HOST",
+    "UNRAID_SSH_PORT",
+    "UNRAID_SSH_USER",
+    "UNRAID_STOP_TIMEOUT",
+    "UNRAID_STACKS_DIR"
+  ]
+}
