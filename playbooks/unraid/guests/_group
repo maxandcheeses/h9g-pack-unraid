@@ -1,0 +1,12 @@
+# @name: Unraid containers and VMs
+# @description: Start, stop, restart or stop-start a Docker container or VM on an Unraid server
+# @kind: guests
+# @hidden: true
+# @default: describe
+# @tags: unraid, docker, container, vm, start, stop, restart, power
+#
+# One playbook per guest verb. Hidden from help and the live view's p: the
+# guest verbs (`h9g <host> docker/plex restart`) and the live view run them.
+# Each takes the guest as --guest NAME (else it asks), and --kind docker|vm
+# only offers (and only accepts) that kind. Changes confirm first;
+# unattended runs need --guest and --yes.
