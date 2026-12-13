@@ -9,6 +9,7 @@
     "TARGET_USER",
     "TARGET_ALIAS",
     "TARGET_KEY",
+    "TARGET_PLATFORM",
     "UNRAID_HOST",
     "UNRAID_SSH_PORT",
     "UNRAID_SSH_USER",
