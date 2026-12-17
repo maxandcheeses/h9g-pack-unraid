@@ -3,7 +3,7 @@
 An h9g playbook pack: Unraid: debug and guests (Docker containers and VMs).
 
 Its playbooks are on the `unraid` page, so they are commands on Unraid hosts (they get the docker pack's playbooks too)
-(`h9g <host> <command>`) and rows in the live view's playbooks (`p`).
+(`h9g <host> <command>`) and rows in the live view's action menu (`a`).
 
 - `debug`
 - `guests`
