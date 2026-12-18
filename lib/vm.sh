@@ -11,6 +11,8 @@ source "$LIB/common.sh"
 source "$LIB/h9g.sh"
 # shellcheck source=/dev/null
 source "$LIB/edit.sh"
+# shellcheck disable=SC2034  # read by lib/edit.sh
+EDIT_PY=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vmedit.py   # this pack's edit plans
 require_cmd ssh
 choose_ssh_target "Unraid server" "${UNRAID_HOST:-}" "${UNRAID_SSH_PORT:-22}" "${UNRAID_SSH_USER:-root}"
 
@@ -73,7 +75,7 @@ shutdown_cmd() {
 }
 
 VM_ARGS=()
-# vm_fetch -> VM_ARGS: lib/edit.py's arguments for the VM: its definition,
+# vm_fetch -> VM_ARGS: vmedit.py's arguments for the VM: its definition,
 # its disks (device, path, capacity in bytes), state and autostart.
 vm_fetch() {
   local auto

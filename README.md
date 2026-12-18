@@ -13,7 +13,7 @@ view (they get the docker pack's playbooks too).
 - `vms` (v3, hidden): its VMs are its guests (`vm/NAME`): start, shut down,
   stop, restart, reset, describe, edit (name, vCPUs, memory, autostart,
   interfaces, disk sizes) and edit its XML (raw), each through virsh with a
-  plan first. Its code is in `lib/vm.sh`. Its Docker containers
+  plan first. Its code is in `lib/vm.sh`, and edit plans in `lib/vmedit.py`. Its Docker containers
   (`docker/NAME`) are the docker pack's `containers`, which knows Unraid
   templates: an edit changes the template too, and `update` (the live view's
   `U`) pulls the image and with `--then-restart` re-creates the container
