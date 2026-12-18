@@ -17,7 +17,9 @@ require_cmd ssh
 choose_ssh_target "Unraid server" "${UNRAID_HOST:-}" "${UNRAID_SSH_PORT:-22}" "${UNRAID_SSH_USER:-root}"
 
 # vm_list_script -> a remote sh script printing a row per VM: ID STATUS NAME
-# HOST MEM MAXMEM UPTIME (memory in bytes, uptime in seconds while it runs).
+# HOST MEM MAXMEM UPTIME ADDRESSES (memory in bytes, uptime in seconds while
+# it runs; a running VM's IPv4 addresses from its guest agent, else its DHCP
+# leases, else the ARP table).
 vm_list_script() {
   cat <<'REMOTE'
 command -v virsh >/dev/null 2>&1 || exit 0
@@ -34,7 +36,15 @@ virsh list --all --name 2>/dev/null | while IFS= read -r n; do
       '{ r = substr($0, match($0, /\)[^)]*$/) + 2); split(r, f, " "); printf "%.0f", b - f[20] / t }' \
       "/proc/$(cat "/var/run/libvirt/qemu/$n.pid")/stat" 2>/dev/null) || up=''
   fi
-  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$n" "$st" "$n" "$h" "${mem:-$(printf '\t')}" "$up"
+  addr=''
+  if [ "$st" = running ]; then
+    for src in agent lease arp; do
+      addr=$(virsh domifaddr "$n" --source "$src" 2>/dev/null | awk '$3 == "ipv4" { split($4, a, "/")
+               if (a[1] !~ /^127\./) o = o (o == "" ? "" : ",") a[1] } END { print o }')
+      [ -z "$addr" ] || break
+    done
+  fi
+  printf '%s\t%s\t%s\t%s\t%s\t%s\t%s\n' "$n" "$st" "$n" "$h" "${mem:-$(printf '\t')}" "$up" "$addr"
 done
 REMOTE
 }

@@ -37,6 +37,8 @@
       "list": "list",
       "id": "ID",
       "describe": "info",
+      "enter": {"*": {"ssh": "{ADDRESSES}", "is": ["linux"], "when": {"STATUS": "running"}}},
+      "probe": {"docker": {"run": "command -v docker >/dev/null 2>&1", "when": {"STATUS": "running"}}},
       "columns": [
         "ID",
         "STATUS",
@@ -44,7 +46,7 @@
         "HOST",
         "MEM",
         "MAXMEM",
-        "UPTIME"
+        "UPTIME", "ADDRESSES"
       ]
     }
   },
