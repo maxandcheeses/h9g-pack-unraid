@@ -1,0 +1,31 @@
+{
+  "$schema": "https://h9g.dev/schema/playbook-v3.json",
+  "name": "array",
+  "description": "The Unraid array: its state, start it (with the encryption password if it needs one), stop it",
+  "for": ["unraid"],
+  "kind": "actions",
+  "tags": ["unraid", "array", "start", "stop", "encryption", "luks", "parity"],
+  "settings": ["UNRAID_HOST", "UNRAID_SSH_PORT", "UNRAID_SSH_USER"],
+  "mounts": ["ssh"],
+  "default": "status",
+  "order": 20,
+  "actions": {
+    "status": {"run": "status.sh", "output": "kv", "label": "Array status", "order": 10,
+               "description": "Started or stopped, the disks, a parity check, encryption, what runs on it"},
+    "start": {"run": "start.sh", "changes": true, "label": "Start array", "order": 20,
+              "description": "Starts a stopped array (encrypted disks need Start with password, or a /root/keyfile)",
+              "inputs": [{"name": "timeout", "type": "int", "min": 30, "max": 1800, "default": 180,
+                          "label": "wait (seconds)", "help": "how long to wait for it to start"}]},
+    "start-with-password": {"run": "start-with-password.sh", "changes": true, "label": "Start array with password",
+                            "order": 30,
+                            "description": "Unlocks the encrypted disks with their password and starts the array; the password goes over ssh's stdin into /root/keyfile, removed afterwards",
+                            "inputs": [{"name": "password", "type": "secret", "required": true,
+                                        "label": "encryption password", "help": "the array's passphrase"},
+                                       {"name": "timeout", "type": "int", "min": 30, "max": 1800, "default": 180,
+                                        "label": "wait (seconds)", "help": "how long to wait for it to start"}]},
+    "stop": {"run": "stop.sh", "changes": true, "label": "Stop array", "order": 40,
+             "description": "Stops the array: its containers, VMs and shares stop with it, and a parity check is cancelled",
+             "inputs": [{"name": "timeout", "type": "int", "min": 30, "max": 3600, "default": 300,
+                         "label": "wait (seconds)", "help": "how long to wait for it to stop"}]}
+  }
+}
