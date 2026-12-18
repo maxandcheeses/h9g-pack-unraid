@@ -1,10 +1,14 @@
 # unraid
 
-An h9g playbook pack: Unraid: debug and guests (Docker containers and VMs).
+An h9g playbook pack: Unraid: the array, debug and guests (Docker containers and VMs).
 
-Its playbooks are on the `unraid` page, so they are commands on Unraid hosts (they get the docker pack's playbooks too)
-(`h9g <host> <command>`) and rows in the live view's action menu (`a`).
+Its playbooks are rows in the action menu (`a`) of Unraid hosts in h9g's live
+view (they get the docker pack's playbooks too).
 
+- `array` (playbook.json): its status; start it; start it with the
+  encryption password (sent over ssh's stdin into `/root/keyfile`, removed
+  afterwards); stop it. Each change shows its plan first (what stops with
+  the array, a parity check it would cancel) and runs only after Apply.
 - `debug`
 - `guests`
 
