@@ -1,0 +1,144 @@
+{
+  "$schema": "https://h9g.dev/schema/playbook-v3.json",
+  "name": "debug",
+  "description": "Read-only checks on an Unraid server: syslog, dmesg, array, disks, Docker, VMs",
+  "for": [
+    "unraid"
+  ],
+  "kind": "debug",
+  "tags": [
+    "unraid",
+    "nas",
+    "debug",
+    "logs",
+    "syslog",
+    "dmesg",
+    "array",
+    "docker",
+    "smart"
+  ],
+  "settings": [
+    "UNRAID_HOST",
+    "UNRAID_SSH_PORT",
+    "UNRAID_SSH_USER"
+  ],
+  "mounts": [
+    "ssh"
+  ],
+  "default": "overview",
+  "order": 90,
+  "actions": {
+    "overview": {
+      "run": "overview.sh",
+      "label": "Overview",
+      "order": 10,
+      "description": "OS, uptime, memory, disks"
+    },
+    "dmesg": {
+      "run": "dmesg.sh",
+      "label": "Kernel messages",
+      "order": 20,
+      "description": "Kernel messages (dmesg): errors and warnings, or all",
+      "inputs": [
+        {
+          "name": "dmesg",
+          "type": "choice",
+          "choices": [
+            "errors",
+            "all"
+          ],
+          "default": "errors",
+          "label": "which messages"
+        },
+        {
+          "name": "lines",
+          "type": "int",
+          "min": 1,
+          "max": 5000,
+          "default": 50
+        }
+      ]
+    },
+    "logs": {
+      "run": "logs.sh",
+      "label": "System log",
+      "order": 30,
+      "description": "System log: errors since boot, one service, recent lines, or follow",
+      "inputs": [
+        {
+          "name": "mode",
+          "type": "choice",
+          "choices": [
+            "errors",
+            "unit",
+            "recent",
+            "follow"
+          ],
+          "default": "recent",
+          "help": "errors since boot, one service (--unit), the latest lines, or follow live"
+        },
+        {
+          "name": "unit",
+          "pattern": "[A-Za-z0-9][A-Za-z0-9@._:-]*",
+          "label": "service",
+          "help": "a service name (with --mode unit)"
+        },
+        {
+          "name": "lines",
+          "type": "int",
+          "min": 1,
+          "max": 5000,
+          "default": 50
+        }
+      ]
+    },
+    "top": {
+      "run": "top.sh",
+      "label": "Top processes",
+      "order": 40,
+      "description": "Top processes by CPU and memory"
+    },
+    "network": {
+      "run": "network.sh",
+      "label": "Network",
+      "order": 50,
+      "description": "Network: addresses, routes, listening ports"
+    },
+    "array": {
+      "run": "array.sh",
+      "label": "Array",
+      "order": 60,
+      "description": "Array state and per-disk status, errors, temperatures"
+    },
+    "docker": {
+      "run": "docker.sh",
+      "label": "Docker containers",
+      "order": 70,
+      "description": "Docker containers and their state"
+    },
+    "vms": {
+      "run": "vms.sh",
+      "label": "Virtual machines",
+      "order": 80,
+      "description": "Virtual machines (virsh)"
+    },
+    "smart": {
+      "run": "smart.sh",
+      "label": "SMART health",
+      "order": 90,
+      "description": "SMART health of disks that are spun up (standby disks aren't woken)"
+    },
+    "temps": {
+      "run": "temps.sh",
+      "label": "Temperatures",
+      "order": 100,
+      "description": "Temperature sensors"
+    },
+    "plugins": {
+      "run": "plugins.sh",
+      "label": "Plugins",
+      "order": 110,
+      "description": "Installed plugins"
+    }
+  }
+}

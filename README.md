@@ -9,7 +9,7 @@ view (they get the docker pack's playbooks too).
   encryption password (sent over ssh's stdin into `/root/keyfile`, removed
   afterwards); stop it. Each change shows its plan first (what stops with
   the array, a parity check it would cancel) and runs only after Apply.
-- `debug`
+- `debug` (v3): read-only checks: overview, dmesg, logs, top, network, array, docker, vms, smart (never wakes a disk), temps, plugins
 - `vms` (v3, hidden): its VMs are its guests (`vm/NAME`): start, shut down,
   stop, restart, reset, describe, edit (name, vCPUs, memory, autostart,
   interfaces, disk sizes) and edit its XML (raw), each through virsh with a

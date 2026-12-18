@@ -1,7 +1,0 @@
-# @name: Unraid debugging
-# @description: Read-only checks on an Unraid server: syslog, dmesg, array, disks, Docker, VMs
-# @kind: debug
-# @tags: unraid, nas, debug, logs, syslog, dmesg, array, docker, smart
-# @default: overview
-#
-# Every action only reads: nothing restarts, writes, or wakes sleeping disks.

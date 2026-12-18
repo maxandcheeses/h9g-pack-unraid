@@ -1,18 +1,8 @@
 #!/usr/bin/env bash
-# @name: SMART health
-# @description: SMART health of disks that are spun up (standby disks aren't woken)
-# @flags: [--host HOST [--port N] [--user U] | --ssh-alias NAME]
-# @settings: UNRAID_HOST UNRAID_SSH_PORT UNRAID_SSH_USER
-# @mounts: ssh
-# @order: 90
-#
-# SMART health of disks that are spun up (standby disks aren't woken). Read-only.
-
+# debug smart (playbook.json says what it is and takes). Read-only.
 set -euo pipefail
-# shellcheck source=/dev/null
+# shellcheck source=_lib.sh
 source "$(dirname "$0")/_lib.sh"
-dbg_flags "" "$@"
-connect
 step "SMART health (disks in standby are skipped, not woken)"
 ssh_script <<'REMOTE'
 command -v smartctl >/dev/null 2>&1 || { echo "no smartctl"; exit 0; }
