@@ -1,6 +1,6 @@
 # unraid
 
-An h9g playbook pack: Unraid: the array, debug and guests (Docker containers and VMs).
+An h9g playbook pack: Unraid: the array, debug and its VMs (its Docker containers come from the docker pack).
 
 Its playbooks are rows in the action menu (`a`) of Unraid hosts in h9g's live
 view (they get the docker pack's playbooks too).
@@ -10,11 +10,12 @@ view (they get the docker pack's playbooks too).
   afterwards); stop it. Each change shows its plan first (what stops with
   the array, a parity check it would cancel) and runs only after Apply.
 - `debug`
-- `guests`: the guest verbs, and `update` for containers (the live view's
-  `U`): pulls the image, and with `--then-restart` re-creates the container
-  on it from its Unraid template, as the Docker page's "apply update" does
-  (`update_container`). A compose stack's containers are updated through
-  their stack.
+- `guests`: the guest verbs for its VMs (`vm/NAME`). Its Docker containers
+  (`docker/NAME`) are the docker pack's `containers`, which knows Unraid
+  templates: an edit changes the template too, and `update` (the live view's
+  `U`) pulls the image and with `--then-restart` re-creates the container
+  from its template, as the Docker page's "apply update" does
+  (`update_container`).
 
 ## Installing
 

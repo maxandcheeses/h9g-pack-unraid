@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # @name: List guests
 # @description: Containers and VMs (read-only)
-# @flags: [--list] [--kind docker|vm] [--host HOST [--port N] [--user U] | --ssh-alias NAME]
+# @flags: [--list] [--kind vm] [--host HOST [--port N] [--user U] | --ssh-alias NAME]
 # @asks:
 # @settings: UNRAID_HOST UNRAID_SSH_PORT UNRAID_SSH_USER UNRAID_STOP_TIMEOUT
 # @mounts: ssh

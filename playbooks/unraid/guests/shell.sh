@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # @name: Shell
-# @description: A shell in a container (docker exec)
-# @flags: [--kind docker|vm] [--guest NAME] [--host HOST [--port N] [--user U] | --ssh-alias NAME]
+# @description: None for a VM here (its console is the web UI's VNC)
+# @flags: [--kind vm] [--guest NAME] [--host HOST [--port N] [--user U] | --ssh-alias NAME]
 # @asks:
 # @terminal: true
 # @interrupt: passthrough
@@ -9,7 +9,7 @@
 # @mounts: ssh
 # @order: 40
 #
-# A shell in a container (docker exec: bash, else sh). Needs a terminal.
+# A VM has no console over SSH: it says so (the web UI's VNC is its console).
 
 set -euo pipefail
 # shellcheck disable=SC2034  # read by lib/dockerguests.sh

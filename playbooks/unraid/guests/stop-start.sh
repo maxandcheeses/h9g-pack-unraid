@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # @name: Stop, then start
 # @description: Graceful stop, then start
-# @flags: [--kind docker|vm] [--guest NAME] [--timeout S] [--force] [--host HOST [--port N] [--user U] | --ssh-alias NAME] [--yes]
+# @flags: [--kind vm] [--guest NAME] [--timeout S] [--force] [--host HOST [--port N] [--user U] | --ssh-alias NAME] [--yes]
 # @asks:
 # @settings: UNRAID_HOST UNRAID_SSH_PORT UNRAID_SSH_USER UNRAID_STOP_TIMEOUT
 # @mounts: ssh
