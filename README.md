@@ -10,7 +10,11 @@ view (they get the docker pack's playbooks too).
   afterwards); stop it. Each change shows its plan first (what stops with
   the array, a parity check it would cancel) and runs only after Apply.
 - `debug`
-- `guests`
+- `guests`: the guest verbs, and `update` for containers (the live view's
+  `U`): pulls the image, and with `--then-restart` re-creates the container
+  on it from its Unraid template, as the Docker page's "apply update" does
+  (`update_container`). A compose stack's containers are updated through
+  their stack.
 
 ## Installing
 
