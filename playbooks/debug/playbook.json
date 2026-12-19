@@ -154,6 +154,14 @@
       "label": "Plugins",
       "order": 110,
       "description": "Installed plugins"
+    },
+    "pulse": {
+      "run": "pulse.sh",
+      "label": "Pulse",
+      "output": "kv",
+      "hidden": true,
+      "description": "CPUs, load, memory and disk in use (the array: /mnt/user), uptime: the live view's :pulse tile",
+      "order": 120
     }
   }
 }
