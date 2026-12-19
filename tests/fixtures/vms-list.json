@@ -1,0 +1,74 @@
+{
+  "description": "the VMs list: no guest agent, so a running VM's address comes from its DHCP lease",
+  "platform": "unraid",
+  "playbook": "unraid:vms",
+  "run": [
+    "--action",
+    "list"
+  ],
+  "tools": {
+    "virsh": [
+      {
+        "args": "list --all --name",
+        "stdout": "win\ndeb\n\n"
+      },
+      {
+        "args": "domstate win",
+        "stdout": "running\n"
+      },
+      {
+        "args": "dominfo win",
+        "stdout": "Name:           win\nState:          running\nMax memory:     4194304 KiB\nUsed memory:    2097152 KiB\nAutostart:      disable\n"
+      },
+      {
+        "args": "domstate deb",
+        "stdout": "shut off\n"
+      },
+      {
+        "args": "dominfo deb",
+        "stdout": "Name:           deb\nState:          shut off\nMax memory:     4194304 KiB\nUsed memory:    2097152 KiB\nAutostart:      disable\n"
+      },
+      {
+        "args": "domifaddr win --source agent",
+        "stderr": "error: Guest agent is not responding\n",
+        "exit": 1
+      },
+      {
+        "args": "domifaddr win --source lease",
+        "stdout": " Name       MAC address          Protocol     Address\n-------------------------------------------------------------------------------\n vnet0      52:54:00:00:00:01    ipv4         198.51.100.70/24\n"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "rows_contain": [
+      [
+        "win",
+        "running",
+        "win",
+        "kit",
+        "2147483648",
+        "4294967296",
+        "",
+        "198.51.100.70"
+      ],
+      [
+        "deb",
+        "stopped",
+        "deb",
+        "kit",
+        "0"
+      ]
+    ],
+    "stdout": [
+      "198.51.100.70"
+    ],
+    "calls_contain": [
+      "virsh domifaddr win --source lease"
+    ],
+    "no_calls": [
+      "virsh domifaddr deb *",
+      "virsh domifaddr win --source arp"
+    ]
+  }
+}

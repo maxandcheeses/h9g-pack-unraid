@@ -1,0 +1,35 @@
+{
+  "description": "starting a stopped VM with --yes: virsh start",
+  "platform": "unraid",
+  "run": [
+    "vm/deb",
+    "start",
+    "--yes"
+  ],
+  "tools": {
+    "virsh": [
+      {
+        "args": "list --all --name",
+        "stdout": "win\ndeb\n"
+      },
+      {
+        "args": "domstate deb",
+        "stdout": "shut off\n"
+      },
+      {
+        "args": "dominfo deb",
+        "stdout": "Name:           deb\nState:          shut off\nMax memory:     4194304 KiB\nUsed memory:    2097152 KiB\nAutostart:      disable\n"
+      },
+      {
+        "args": "start deb",
+        "stdout": "Domain 'deb' started\n"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "calls_contain": [
+      "virsh start deb"
+    ]
+  }
+}
