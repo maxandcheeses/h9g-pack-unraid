@@ -1,0 +1,40 @@
+{
+  "description": "y on a VM: its libvirt definition, virsh dumpxml (the vms resource's view, lang xml)",
+  "platform": "unraid",
+  "playbook": "unraid:vms",
+  "run": [
+    "--action",
+    "xml",
+    "--h9g-target",
+    "deb"
+  ],
+  "tools": {
+    "virsh": [
+      {
+        "args": "list --all --name",
+        "stdout": "win\ndeb\n"
+      },
+      {
+        "args": "domstate deb",
+        "stdout": "shut off\n"
+      },
+      {
+        "args": "dominfo deb",
+        "stdout": "Name:           deb\nState:          shut off\n"
+      },
+      {
+        "args": "dumpxml deb",
+        "stdout": "<domain type='kvm'>\n  <name>deb</name>\n  <vcpu placement='static'>2</vcpu>\n</domain>\n"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "stdout": [
+      "<name>deb</name>"
+    ],
+    "calls_contain": [
+      "virsh dumpxml deb"
+    ]
+  }
+}

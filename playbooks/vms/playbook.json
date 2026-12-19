@@ -37,6 +37,7 @@
       "list": "list",
       "id": "ID",
       "describe": "info",
+      "view": "xml",
       "enter": {"*": {"ssh": "{ADDRESSES}", "is": ["linux"], "when": {"STATUS": "running"}}},
       "probe": {"docker": {"run": "command -v docker >/dev/null 2>&1", "when": {"STATUS": "running"}}},
       "columns": [
@@ -64,6 +65,14 @@
       "label": "Describe",
       "order": 20,
       "description": "virsh dominfo and its addresses (needs the guest agent)"
+    },
+    "xml": {
+      "run": "xml.sh",
+      "on": "vm",
+      "label": "XML",
+      "order": 21,
+      "lang": "xml",
+      "description": "Its libvirt definition (virsh dumpxml): the live view's y"
     },
     "start": {
       "run": "power.sh",
