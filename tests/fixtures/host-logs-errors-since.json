@@ -1,0 +1,15 @@
+{
+  "description": "errors in the system log from the last 30 minutes (where it has a journal): -S -30min, every line from then",
+  "platform": "unraid",
+  "run": ["logs", "--errors", "--since", "30m"],
+  "tools": {
+    "journalctl": [
+      {"args": "-b -p err --no-pager -q -S -30min", "stdout": "Dec 19 09:40:01 tower kernel: ata1: link down\n"}
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "stdout": ["ata1: link down"],
+    "calls": ["journalctl -b -p err --no-pager -q -S -30min"]
+  }
+}
