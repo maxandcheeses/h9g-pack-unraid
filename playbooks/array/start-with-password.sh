@@ -19,6 +19,7 @@ if h9g_planning; then
 fi
 cleanup() { ssh_run "rm -f /root/keyfile" >/dev/null 2>&1 || warn "couldn't remove /root/keyfile on ${SSH_DEST}: remove it yourself"; }
 trap cleanup EXIT
+# homelab-lint: allow int-trap (Ctrl-C must still run the EXIT cleanup that removes /root/keyfile)
 trap 'exit 130' INT
 step "Unlocking and starting the array on ${SSH_DEST}"
 printf '%s' "$H9G_IN_PASSWORD" | ssh_pipe "umask 077; cat > /root/keyfile"
