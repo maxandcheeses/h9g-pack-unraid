@@ -1,0 +1,36 @@
+{
+  "description": "attach (Ctrl-T) on a VM: virsh console with Ctrl-O to detach (Ctrl-] is h9g's)",
+  "platform": "unraid",
+  "run": [
+    "vm/deb",
+    "attach"
+  ],
+  "tools": {
+    "virsh": [
+      {
+        "args": "list --all --name",
+        "stdout": "win\ndeb\n"
+      },
+      {
+        "args": "domstate deb",
+        "stdout": "running\n"
+      },
+      {
+        "args": "dominfo deb",
+        "stdout": "Name:           deb\nState:          running\n"
+      },
+      {
+        "args": "-e ^O console deb"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "stdout": [
+      "Ctrl-O detaches"
+    ],
+    "calls_contain": [
+      "virsh -e ^O console deb"
+    ]
+  }
+}

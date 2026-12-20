@@ -74,6 +74,14 @@
       "lang": "xml",
       "description": "Its libvirt definition (virsh dumpxml): the live view's y"
     },
+    "attach": {
+      "run": "attach.sh",
+      "on": "vm",
+      "terminal": true,
+      "label": "Attach",
+      "order": 41,
+      "description": "Its serial console (virsh console; Ctrl-O detaches)"
+    },
     "start": {
       "run": "power.sh",
       "on": "vm",
