@@ -1,0 +1,58 @@
+{
+  "description": "updating: each with an update, the OS last, nothing run without --yes",
+  "platform": "unraid",
+  "run": [
+    "plugins",
+    "update"
+  ],
+  "tools": {
+    "ls": [
+      {
+        "args": "-1 /boot/config/plugins",
+        "stdout": "community.applications.plg\nunassigned.devices.plg\nunRAIDServer.plg\nfoo.txt\n"
+      }
+    ],
+    "plugin": [
+      {
+        "args": "version /boot/config/plugins/community.applications.plg",
+        "stdout": "2026.12.01\n"
+      },
+      {
+        "args": "check community.applications.plg",
+        "stdout": "2026.12.15\n"
+      },
+      {
+        "args": "version /boot/config/plugins/unassigned.devices.plg",
+        "stdout": "2026.11.30\n"
+      },
+      {
+        "args": "check unassigned.devices.plg",
+        "stdout": "2026.11.30\n"
+      },
+      {
+        "args": "version /boot/config/plugins/unRAIDServer.plg",
+        "stdout": "7.2.0\n"
+      },
+      {
+        "args": "check unRAIDServer.plg",
+        "stdout": "7.2.1\n"
+      },
+      {
+        "args": "update *"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 1,
+    "plan": [
+      "plugin update community.applications.plg",
+      "plugin update unRAIDServer.plg"
+    ],
+    "stdout": [
+      "it takes effect at the next reboot"
+    ],
+    "no_calls": [
+      "plugin update *"
+    ]
+  }
+}

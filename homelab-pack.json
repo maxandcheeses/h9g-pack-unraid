@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "unraid",
-  "description": "Unraid: the array (start, stop, encryption password), debug and VMs (containers: the docker pack)",
+  "description": "Unraid: the array (start, stop, encryption password), debug, VMs and plugins and OS updates (containers: the docker pack)",
   "playbooks_dir": "playbooks",
   "env": [
     "TARGET_HOST",

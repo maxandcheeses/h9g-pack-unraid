@@ -1,0 +1,60 @@
+{
+  "description": "updating the plugin given, with --yes",
+  "platform": "unraid",
+  "run": [
+    "plugins",
+    "update",
+    "--plugin",
+    "community.applications",
+    "--yes"
+  ],
+  "tools": {
+    "ls": [
+      {
+        "args": "-1 /boot/config/plugins",
+        "stdout": "community.applications.plg\nunassigned.devices.plg\nunRAIDServer.plg\nfoo.txt\n"
+      }
+    ],
+    "plugin": [
+      {
+        "args": "version /boot/config/plugins/community.applications.plg",
+        "stdout": "2026.12.01\n"
+      },
+      {
+        "args": "check community.applications.plg",
+        "stdout": "2026.12.15\n"
+      },
+      {
+        "args": "version /boot/config/plugins/unassigned.devices.plg",
+        "stdout": "2026.11.30\n"
+      },
+      {
+        "args": "check unassigned.devices.plg",
+        "stdout": "2026.11.30\n"
+      },
+      {
+        "args": "version /boot/config/plugins/unRAIDServer.plg",
+        "stdout": "7.2.0\n"
+      },
+      {
+        "args": "check unRAIDServer.plg",
+        "stdout": "7.2.1\n"
+      },
+      {
+        "args": "update *"
+      }
+    ]
+  },
+  "expect": {
+    "exit": 0,
+    "plan": [
+      "plugin update community.applications.plg"
+    ],
+    "calls_contain": [
+      "plugin update community.applications.plg"
+    ],
+    "no_calls": [
+      "plugin update unRAIDServer.plg"
+    ]
+  }
+}

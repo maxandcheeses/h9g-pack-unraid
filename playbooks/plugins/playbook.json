@@ -1,0 +1,33 @@
+{
+  "$schema": "https://h9g.dev/schema/playbook-v3.json",
+  "name": "plugins",
+  "description": "Unraid plugins and the OS itself (unRAIDServer.plg): installed and available versions, update them",
+  "for": ["unraid"],
+  "kind": "actions",
+  "tags": ["unraid", "plugins", "updates", "upgrade", "os", "plg"],
+  "aliases": ["os-updates"],
+  "settings": ["UNRAID_HOST", "UNRAID_SSH_PORT", "UNRAID_SSH_USER"],
+  "mounts": ["ssh"],
+  "default": "list",
+  "order": 30,
+  "resources": {
+    "plugin": {
+      "title": "plugins",
+      "list": "list",
+      "id": "PLUGIN",
+      "id_pattern": "^[A-Za-z0-9][A-Za-z0-9._+-]*$",
+      "columns": ["PLUGIN", "INSTALLED", "AVAILABLE", "STATUS", "REBOOT"]
+    }
+  },
+  "actions": {
+    "list": {"run": "list.sh", "output": "rows", "label": "Plugins", "order": 10, "cache": "6h",
+             "description": "Each plugin (unRAIDServer: the OS) with its installed version and its author's newest (plugin check: it asks the internet, so it is kept 6 hours; Ctrl-R asks now)"},
+    "update": {"run": "update.sh", "changes": true, "on": null, "key": "u", "label": "Update", "order": 20,
+               "marked": "plugin",
+               "description": "Updates every plugin with an update, or only those given (the marked rows); the OS (unRAIDServer) takes effect at the next reboot, which this never does",
+               "inputs": [{"name": "plugin", "type": "list", "item": "name", "label": "plugins",
+                           "help": "only these (none: each one with an update)"}]},
+    "watch": {"run": "watch.sh", "output": "checks", "watch": "12h", "cache": "6h", "hidden": true, "label": "Watch",
+              "order": 90, "description": "A warning when the OS or plugins have updates"}
+  }
+}
